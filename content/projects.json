@@ -1,0 +1,165 @@
+[
+  {
+    "id": "heliosphere",
+    "title": "RCEE Heliosphere v9",
+    "subtitle": "AI-Driven Solar Drying System",
+    "hook": "An intelligent solar drying platform that sees, smells (spectrally), and decides — on a Raspberry Pi.",
+    "tags": ["Python", "Flask", "Raspberry Pi 4B", "AS7263 NIR", "YOLOv8", "OpenCV", "SQLite", "PWA", "Ngrok", "Telegram API"],
+    "theme": { "accent": "#ffb27a", "hero": "sun" },
+    "narrative": [
+      { "heading": "Spectral moisture sensing", "body": "NIR spectroscopy with Beer-Lambert moisture modeling on the 940nm channel, calibrated against a white reference — real-time moisture % straight from spectral readings." },
+      { "heading": "Vision-based dryness", "body": "Custom YOLOv8 dry-fruit detector trained on 100+ annotated images across 5 food classes, >88% mAP — classification and dryness assessment in a single inference pass." },
+      { "heading": "Multi-user control room", "body": "Flask app with role-based access (Admin / Operator), live Chart.js telemetry, session management, and HTTPS remote access via Ngrok." },
+      { "heading": "Alerts that find you", "body": "Telegram Bot pushes moisture-threshold breaches, actuator state changes, and fault notifications — manual monitoring overhead near zero." },
+      { "heading": "Shipped as a PWA", "body": "Offline caching, mobile-first UI, sub-2s dashboard loads. Scored 8.8/10 in an external industrial QA audit." }
+    ],
+    "stats": [
+      { "label": "mAP", "value": ">88%" },
+      { "label": "NIR channels", "value": "6" },
+      { "label": "Dashboard load", "value": "sub-2s" },
+      { "label": "QA audit", "value": "8.8/10" },
+      { "label": "Food classes", "value": "5" }
+    ],
+    "diagram": {
+      "nodes": [
+        { "id": "sensors", "label": "AS7263 + DHT22", "detail": "Six-channel NIR spectroscopy plus temperature/humidity probes feeding the Pi over I2C.", "position": [-5, 0.6, 0] },
+        { "id": "pi", "label": "Raspberry Pi 4B", "detail": "Runs the Beer-Lambert moisture model and YOLOv8 inference on-device.", "position": [-2, 0, 0] },
+        { "id": "model", "label": "Moisture + YOLOv8", "detail": "940nm reflectance → moisture %; single-pass detection classifies food type and dryness level.", "position": [0.6, 1.2, 0] },
+        { "id": "api", "label": "Flask API", "detail": "Role-based dashboard, sessions, and live telemetry endpoints over HTTPS (Ngrok).", "position": [3, 0, 0] },
+        { "id": "pwa", "label": "Dashboard PWA", "detail": "Offline-capable, mobile-first control room with Chart.js telemetry. Sub-2s loads.", "position": [5.6, 1, 0] },
+        { "id": "alerts", "label": "Telegram + Relays", "detail": "Push alerts on threshold breaches; relay actuators close the automation loop.", "position": [5.6, -1.2, 0] }
+      ],
+      "edges": [
+        { "from": "sensors", "to": "pi" },
+        { "from": "pi", "to": "model" },
+        { "from": "model", "to": "api" },
+        { "from": "api", "to": "pwa" },
+        { "from": "api", "to": "alerts" }
+      ]
+    },
+    "links": { "live": "", "github": "" },
+    "image": "/textures/heliosphere.webp",
+    "period": "2024 – 2025"
+  },
+  {
+    "id": "mediguard",
+    "title": "MediGuard v3.4",
+    "subtitle": "Autonomous Hospital Assistance Robot",
+    "hook": "A self-navigating hospital robot that reads patient vitals and triages in real time.",
+    "tags": ["FastAPI", "React", "Raspberry Pi 4B", "RPLidar A1", "MAX30102", "MLX90614", "MPU6050", "BLE", "L298N"],
+    "theme": { "accent": "#7ab8ff", "hero": "rover" },
+    "narrative": [
+      { "heading": "Autonomous navigation", "body": "4WD platform on Pi OS Bookworm with RPLidar A1 SLAM-based obstacle avoidance — reliable travel through narrow hospital corridors, no teleoperation." },
+      { "heading": "BLE wearable vitals hub", "body": "SpO2/HR (MAX30102), IR body temperature (MLX90614), and fall detection (MPU6050) streamed over GATT to the robot's onboard FastAPI server." },
+      { "heading": "Live command dashboard", "body": "React dashboard with live vitals, SLAM map overlay, motor telemetry, and emergency controls over WebSocket at <100ms latency." },
+      { "heading": "Rule-based triage engine", "body": "SpO2 <94%, HR >120, temp >38.5°C thresholds trigger automated nurse-station alerts — ~40% faster critical response." },
+      { "heading": "Bookworm battle scars", "body": "Resolved BlueZ BLE + RPLidar SDK compatibility on Pi OS Bookworm; contributed reproducible setup scripts back to the community." }
+    ],
+    "stats": [
+      { "label": "Telemetry latency", "value": "<100ms" },
+      { "label": "Critical response", "value": "~40% faster" },
+      { "label": "Navigation", "value": "SLAM" },
+      { "label": "Wearable sensors", "value": "3" }
+    ],
+    "diagram": {
+      "nodes": [
+        { "id": "wearable", "label": "BLE Wearable Hub", "detail": "MAX30102 + MLX90614 + MPU6050 aggregated over GATT.", "position": [-5.4, 1, 0] },
+        { "id": "lidar", "label": "RPLidar A1 SLAM", "detail": "360° scans drive SLAM mapping and obstacle avoidance.", "position": [-5.4, -1.2, 0] },
+        { "id": "fastapi", "label": "FastAPI Server", "detail": "Onboard brain: ingests vitals + lidar, runs the triage engine, serves WebSocket telemetry.", "position": [-1.6, 0, 0] },
+        { "id": "motors", "label": "L298N Motor Driver", "detail": "4WD drive commands from the navigation loop.", "position": [1.4, -1.4, 0] },
+        { "id": "dashboard", "label": "React Dashboard", "detail": "Live vitals, SLAM overlay, motor telemetry, emergency controls — <100ms over WebSocket.", "position": [2.4, 1.2, 0] },
+        { "id": "nurse", "label": "Nurse Alerts", "detail": "Threshold breaches auto-page the nurse station. ~40% faster critical response.", "position": [5.6, 0.4, 0] }
+      ],
+      "edges": [
+        { "from": "wearable", "to": "fastapi" },
+        { "from": "lidar", "to": "fastapi" },
+        { "from": "fastapi", "to": "motors" },
+        { "from": "fastapi", "to": "dashboard" },
+        { "from": "dashboard", "to": "nurse" }
+      ]
+    },
+    "links": { "live": "", "github": "" },
+    "image": "/textures/mediguard.webp",
+    "period": "2024"
+  },
+  {
+    "id": "aadhavan",
+    "title": "Aadhavan Decors",
+    "subtitle": "Production Full-Stack Web Platform",
+    "hook": "A live production business platform, shipped solo, serving real customers.",
+    "tags": ["React", "Flask", "PostgreSQL", "Railway", "Resend Email API", "WhatsApp Cloud API"],
+    "theme": { "accent": "#39ff8b", "hero": "arch" },
+    "narrative": [
+      { "heading": "Live in production", "body": "aadhavandecors.com — enquiries and portfolio showcasing for 500+ monthly visitors, built and shipped as the sole engineer." },
+      { "heading": "REST backend", "body": "Flask + PostgreSQL: enquiry submission, testimonials, gallery CRUD, and an admin panel. Deployed on Railway with zero-downtime redeploys." },
+      { "heading": "Leads answered in minutes", "body": "Resend transactional email plus WhatsApp Cloud API owner notifications cut lead response from hours to under 2 minutes." },
+      { "heading": "Hardened for the open web", "body": "HTTPS enforcement, CSP headers, rate limiting, parameterized queries, CORS whitelisting." },
+      { "heading": "Data that survives", "body": "Migrated testimonials from localStorage to PostgreSQL — eliminated data loss, unlocked moderation and analytics." }
+    ],
+    "stats": [
+      { "label": "Monthly visitors", "value": "500+" },
+      { "label": "Lead response", "value": "<2 min" },
+      { "label": "Deploys", "value": "zero-downtime" },
+      { "label": "Status", "value": "live" }
+    ],
+    "diagram": {
+      "nodes": [
+        { "id": "react", "label": "React Front End", "detail": "Responsive UI for enquiries, gallery, and testimonials.", "position": [-5.4, 0, 0] },
+        { "id": "flask", "label": "Flask REST API", "detail": "Enquiry, testimonial, and gallery endpoints with security hardening.", "position": [-2, 0, 0] },
+        { "id": "pg", "label": "PostgreSQL", "detail": "Server-side source of truth — moderated testimonials, analytics-ready.", "position": [0.8, -1.4, 0] },
+        { "id": "resend", "label": "Resend Email", "detail": "Automated enquiry confirmations to customers.", "position": [1.6, 1.4, 0] },
+        { "id": "wa", "label": "WhatsApp Cloud API", "detail": "Instant owner notifications on new bookings.", "position": [4.2, 1.4, 0] },
+        { "id": "admin", "label": "Admin Panel", "detail": "Moderation and content management for the owner.", "position": [4.2, -1, 0] }
+      ],
+      "edges": [
+        { "from": "react", "to": "flask" },
+        { "from": "flask", "to": "pg" },
+        { "from": "flask", "to": "resend" },
+        { "from": "flask", "to": "wa" },
+        { "from": "admin", "to": "flask" }
+      ]
+    },
+    "links": { "live": "https://aadhavandecors.com", "github": "" },
+    "image": "/textures/aadhavan.webp",
+    "period": "2024 – Present"
+  },
+  {
+    "id": "irrigation",
+    "title": "Smart Irrigation System",
+    "subtitle": "IoT Precision Agriculture",
+    "hook": "Condition-based irrigation that waters only when the soil truly needs it.",
+    "tags": ["Arduino Uno", "Capacitive Soil Sensors", "Relay Module", "Embedded C", "LCD I2C"],
+    "theme": { "accent": "#9db8ff", "hero": "field" },
+    "narrative": [
+      { "heading": "Condition, not timer", "body": "Sensor-driven controller triggers the relay pump only when soil VWC breaches calibrated dry/wet thresholds." },
+      { "heading": "Four zones, one loop", "body": "4 independent sensor channels with moving-average filtering — ~30% fewer false-positive irrigation events." },
+      { "heading": "Field-readable status", "body": "Real-time soil moisture % on a 16×2 I2C LCD with DRY / OPTIMAL / WET indicators — no external hardware needed." },
+      { "heading": "Measured efficiency", "body": "~35% simulated water savings versus timer-based irrigation in controlled bench testing." }
+    ],
+    "stats": [
+      { "label": "Zones", "value": "4" },
+      { "label": "False triggers", "value": "~30% fewer" },
+      { "label": "Water savings", "value": "~35%" }
+    ],
+    "diagram": {
+      "nodes": [
+        { "id": "soil", "label": "Soil Sensors ×4", "detail": "Capacitive probes — drift-free VWC readings per zone.", "position": [-5.4, 0, 0] },
+        { "id": "arduino", "label": "Arduino Uno", "detail": "Reads 4 ADC channels in the control loop, Embedded C.", "position": [-2.4, 0, 0] },
+        { "id": "filter", "label": "Moving-Average Filter", "detail": "Smooths ADC noise; ~30% fewer false irrigation events.", "position": [0.4, 1.2, 0] },
+        { "id": "logic", "label": "Threshold Logic", "detail": "Calibrated dry/wet VWC thresholds gate the pump.", "position": [2.8, 0, 0] },
+        { "id": "pump", "label": "Relay Pump", "detail": "5V relay actuates the pump only on genuine need.", "position": [5.4, -1, 0] },
+        { "id": "lcd", "label": "16×2 I2C LCD", "detail": "Live moisture % with DRY / OPTIMAL / WET status.", "position": [5.4, 1.2, 0] }
+      ],
+      "edges": [
+        { "from": "soil", "to": "arduino" },
+        { "from": "arduino", "to": "filter" },
+        { "from": "filter", "to": "logic" },
+        { "from": "logic", "to": "pump" },
+        { "from": "logic", "to": "lcd" }
+      ]
+    },
+    "links": { "live": "", "github": "" },
+    "image": "/textures/irrigation.webp",
+    "period": "2023"
+  }
+]

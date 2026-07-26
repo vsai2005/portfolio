@@ -1,0 +1,18 @@
+{
+  "hero": {
+    "eyebrow": "AI Engineer · ML · IoT · Full-Stack",
+    "title": "I build systems that sense, decide, and ship.",
+    "body": "Final-year Computer Science (IoT) engineer. I architect end-to-end intelligent systems — YOLO vision pipelines, NIR spectroscopy analytics, autonomous robots, and production web platforms serving real customers."
+  },
+  "chapters": [
+    { "heading": "Hardware that thinks", "body": "Raspberry Pi and ESP32 sensor pipelines, SLAM navigation, BLE wearable hubs, relay-driven actuation — I'm at home where firmware meets physics." },
+    { "heading": "Models that earn their inference", "body": "Custom YOLOv8 detectors, Beer-Lambert spectral modeling, rule-based triage engines. Every model in my projects runs on-device, in production, on a budget." },
+    { "heading": "Software that survives users", "body": "Flask and FastAPI backends, React dashboards, PostgreSQL, WebSockets under 100ms, security hardening, zero-downtime deploys. Shipped solo, audited externally." },
+    { "heading": "Where I'm headed", "body": "Seeking AI Engineering, IoT, or Full-Stack roles where intelligent automation meets scalable product engineering. MS in Data Science, Northeastern University — Fall 2026." }
+  ],
+  "education": {
+    "degree": "B.Tech in Computer Science & Engineering (IoT Specialisation)",
+    "school": "Ramachandra College of Engineering, Eluru, AP",
+    "period": "2022 – 2026 (expected)"
+  }
+}

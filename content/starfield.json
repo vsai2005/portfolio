@@ -1,0 +1,36 @@
+{
+  "spring": { "mass": 1, "stiffness": 80, "damping": 12 },
+  "zoom": { "min": 0, "max": 34, "keyboardStep": 0.18 },
+  "dollyFactor": 0.05,
+  "camera": { "baseZ": 50, "baseFOV": 60, "near": 0.1, "far": 4000 },
+  "parallax": { "microMax": 0.45 },
+  "focus": { "dolly": 4.5, "lift": 0.6 },
+  "warp": {
+    "duration": 0.55,
+    "dashDistance": 150,
+    "fovKick": 9,
+    "blurStrength": 0.32,
+    "chromaStrength": 0.014
+  },
+  "cursor": { "lensBase": 0.006, "lensZoomGain": 0.016, "lensRadius": 0.16 },
+  "layers": {
+    "backdrop": { "radius": 3200 },
+    "nebula": { "z": -950, "size": 2600, "opacity": 0.8, "recede": 0.3 },
+    "near": {
+      "count": 15000, "countMobile": 7000,
+      "radius": [30, 260], "size": [0.5, 1.9],
+      "zoomSize": 0.5, "zoomOpacity": 0.35
+    },
+    "far": {
+      "count": 5000, "countMobile": 2500,
+      "radius": [260, 950], "size": [1.2, 3.6],
+      "zoomSize": 1.9, "zoomOpacityStart": 0.55
+    },
+    "deepReveal": {
+      "count": 1800, "countMobile": 600,
+      "radius": [70, 420], "size": [0.25, 1.1],
+      "threshold": 0.7, "fadeWidth": 0.12, "zoomSize": 2.4
+    }
+  },
+  "temperature": { "cool": "#9db8ff", "white": "#ffffff", "warm": "#ffb27a" }
+}

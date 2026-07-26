@@ -1,0 +1,32 @@
+{
+  "name": "Sai Raghavendhar Vemulapalli",
+  "shortName": "Sai Raghavendhar",
+  "role": "AI Engineer · ML · IoT · Full-Stack",
+  "tagline": "A portfolio you fly through, not scroll through.",
+  "description": "Cinematic WebGL portfolio of Sai Raghavendhar Vemulapalli — AI/ML, computer vision, IoT/embedded systems, and production full-stack engineering. Pilot a persistent star field through explorable project worlds.",
+  "url": "https://sairaghavendhar.dev",
+  "email": "vsairaghavendar@gmail.com",
+  "phone": "+91-7601076146",
+  "location": "Vijayawada, India",
+  "linkedin": "https://www.linkedin.com/in/sai-raghavendhar-vemulapalli",
+  "github": "https://github.com/sairaghavendhar",
+  "resume": "/resume.pdf",
+  "sections": [
+    { "id": "intro", "label": "Ignition", "kind": "intro" },
+    { "id": "heliosphere", "label": "Heliosphere", "kind": "project" },
+    { "id": "mediguard", "label": "MediGuard", "kind": "project" },
+    { "id": "aadhavan", "label": "Aadhavan", "kind": "project" },
+    { "id": "irrigation", "label": "Irrigation", "kind": "project" },
+    { "id": "skills", "label": "Constellation", "kind": "skills" },
+    { "id": "timeline", "label": "Voyage Log", "kind": "timeline" },
+    { "id": "contact", "label": "Transmission", "kind": "contact" }
+  ],
+  "landingSection": "heliosphere",
+  "hud": {
+    "scrollHint": "scroll to descend",
+    "terminalHint": "press ~ for terminal",
+    "depthLabel": "depth",
+    "muteLabel": "sound",
+    "arrivedPrefix": "Arrived at"
+  }
+}

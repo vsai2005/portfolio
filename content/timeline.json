@@ -1,0 +1,37 @@
+[
+  {
+    "id": "aadhavan-contract",
+    "role": "Freelance Full-Stack Developer (Contract)",
+    "org": "Aadhavan Event Decors — US Client",
+    "period": "2026",
+    "location": "Remote",
+    "bullets": [
+      "2-month fixed-term contract to independently design, build, and deploy a production business platform from the ground up.",
+      "Flask + PostgreSQL backend with a React front end — requirements to live production on Railway within the contract window.",
+      "Owned the full lifecycle solo: architecture, API design, schema, Resend + WhatsApp Cloud integrations, security hardening, deployment."
+    ]
+  },
+  {
+    "id": "eduskills",
+    "role": "Embedded Systems Intern",
+    "org": "EduSkills Foundation",
+    "period": "2023",
+    "location": "Remote / Hybrid",
+    "bullets": [
+      "Programmed Arduino and Raspberry Pi prototypes in Embedded C and Python — DHT22, soil-moisture, and ultrasonic sensor automation demos.",
+      "Designed and simulated 8051 microcontroller circuits in Proteus, aligning schematics with firmware.",
+      "Hands-on UART, I2C, SPI protocols, RTOS scheduling fundamentals, and IoT device provisioning."
+    ]
+  },
+  {
+    "id": "btech",
+    "role": "B.Tech CSE (IoT Specialisation)",
+    "org": "Ramachandra College of Engineering, Eluru",
+    "period": "2022 – 2026",
+    "location": "Andhra Pradesh, India",
+    "bullets": [
+      "Capstone: RCEE Heliosphere — AI-driven solar drying, two prototypes deployed on working agricultural land.",
+      "Focus: computer vision, embedded systems, full-stack product engineering."
+    ]
+  }
+]
