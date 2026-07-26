@@ -1,7 +1,7 @@
 import { NextResponse, after } from "next/server";
 import { z } from "zod";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 /**
  * Contact transmission endpoint. Validates with Zod, drops honeypot

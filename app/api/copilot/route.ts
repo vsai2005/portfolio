@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { about, projects, site, skills, timeline } from "@/lib/content";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 /**
  * The ship's AI copilot — "ask my portfolio anything." Answers are
